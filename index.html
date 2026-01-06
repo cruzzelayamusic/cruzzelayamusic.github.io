@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Band Name | NYC Wedding Band</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        header p {
+            font-size: 1.3em;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: #fff;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #c9a961;
+        }
+        
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+        
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 300;
+            color: #1a1a1a;
+        }
+        
+        .highlight {
+            background: #f9f9f9;
+        }
+        
+        .intro-text {
+            font-size: 1.2em;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            line-height: 1.8;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .video-placeholder {
+            background: #e0e0e0;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 1.1em;
+            color: #666;
+        }
+        
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .package {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .package:hover {
+            transform: translateY(-5px);
+        }
+        
+        .package h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #c9a961;
+        }
+        
+        .package .price {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #1a1a1a;
+        }
+        
+        .package ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .package li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .package li:before {
+            content: "✓ ";
+            color: #c9a961;
+            font-weight: bold;
+        }
+        
+        .featured {
+            border: 3px solid #c9a961;
+            position: relative;
+        }
+        
+        .featured:before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #c9a961;
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .special-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .feature {
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .feature h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+        
+        form {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        button {
+            background: #c9a961;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            font-weight: 500;
+        }
+        
+        button:hover {
+            background: #b39851;
+        }
+        
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+        
+        .service-area {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .service-area h3 {
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 2em;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            section {
+                padding: 50px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>YOUR BAND NAME</h1>
+        <p>Live Music That Makes Your Wedding Unforgettable</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#contact">Book Now</a></li>
+        </ul>
+    </nav>
+    
+    <section id="about">
+        <h2>NYC's Most Versatile Wedding Band</h2>
+        <p class="intro-text">
+            From intimate acoustic ceremonies to full-energy dance parties, we bring the perfect sound to every moment of your wedding day. Based in New York City and performing across the tri-state area, we offer everything from elegant duos to our complete 8-piece band with horn section.
+        </p>
+        
+        <div class="service-area">
+            <h3>📍 Service Area</h3>
+            <p>Based in NYC | Serving the Tri-State Area & Beyond</p>
+            <p style="margin-top: 10px; font-size: 0.95em; opacity: 0.8;">Available for destination weddings nationwide - travel fees apply beyond 100 miles</p>
+        </div>
+    </section>
+    
+    <section id="videos" class="highlight">
+        <h2>See Us Perform</h2>
+        <div class="video-grid">
+            <div class="video-placeholder">
+                [Your Performance Video 1]<br>
+                <small>Replace with embedded video</small>
+            </div>
+            <div class="video-placeholder">
+                [Your Performance Video 2]<br>
+                <small>Replace with embedded video</small>
+            </div>
+            <div class="video-placeholder">
+                [Your Performance Video 3]<br>
+                <small>Replace with embedded video</small>
+            </div>
+        </div>
+    </section>
+    
+    <section id="packages">
+        <h2>Packages & Pricing</h2>
+        <p class="intro-text">
+            Choose the perfect lineup for your celebration. All packages include professional sound equipment, lighting consultation, and coordination with your other vendors.
+        </p>
+        
+        <div class="packages">
+            <div class="package">
+                <h3>Intimate Duo</h3>
+                <p class="price">Starting at $1,500</p>
+                <ul>
+                    <li>Singer + Guitar or Piano</li>
+                    <li>Perfect for ceremonies</li>
+                    <li>Cocktail hour option</li>
+                    <li>2-3 hours of music</li>
+                    <li>Sound system included</li>
+                </ul>
+            </div>
+            
+            <div class="package">
+                <h3>Classic Trio</h3>
+                <p class="price">Starting at $2,500</p>
+                <ul>
+                    <li>Singer, Piano/Guitar, Bass</li>
+                    <li>Sophisticated dinner music</li>
+                    <li>Up to 4 hours</li>
+                    <li>Genre versatility</li>
+                    <li>Professional sound</li>
+                </ul>
+            </div>
+            
+            <div class="package featured">
+                <h3>Full Band</h3>
+                <p class="price">Starting at $5,500</p>
+                <ul>
+                    <li>5-6 piece ensemble</li>
+                    <li>Singer, Guitar, Piano, Bass, Drums</li>
+                    <li>High-energy reception</li>
+                    <li>Up to 5 hours</li>
+                    <li>Learning special songs</li>
+                    <li>Emcee services available</li>
+                </ul>
+            </div>
+            
+            <div class="package">
+                <h3>Premium 8-Piece</h3>
+                <p class="price">Starting at $8,500</p>
+                <ul>
+                    <li>Full band + horn section</li>
+                    <li>Maximum energy & impact</li>
+                    <li>All genres covered</li>
+                    <li>Premium sound & lighting</li>
+                    <li>Up to 5 hours</li>
+                    <li>Complete entertainment solution</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="service-area" style="margin-top: 60px;">
+            <h3>💫 Multi-Configuration Packages</h3>
+            <p>Book us for multiple parts of your day and save! Duo for ceremony + Full band for reception = Seamless transitions and consistent quality throughout your celebration.</p>
+        </div>
+    </section>
+    
+    <section id="why-us" class="highlight">
+        <h2>What Makes Us Special</h2>
+        <div class="special-features">
+            <div class="feature">
+                <div class="feature-icon">🎵</div>
+                <h3>Right-Sized Music</h3>
+                <p>We scale to your needs and budget - from intimate moments to grand celebrations, with the same talented musicians you've already vetted.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">🎸</div>
+                <h3>Genre Versatility</h3>
+                <p>Classic standards, Motown, rock, pop, jazz, and contemporary hits. We read the room and keep your guests dancing all night.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">🎤</div>
+                <h3>Personalized Service</h3>
+                <p>We learn your special songs, take requests, and work with your timeline. This is your day - we make the music match your vision.</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">🌟</div>
+                <h3>NYC Experience</h3>
+                <p>Seasoned professionals who've performed at hundreds of weddings across the tri-state area's most prestigious venues.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact">
+        <h2>Book Your Date</h2>
+        <p class="intro-text">
+            Let's talk about your wedding! Tell us about your date, venue, and vision - we'll create a custom proposal for your celebration.
+        </p>
+        
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">Your Names *</label>
+                <input type="text" id="name" name="name" required placeholder="Jane & John">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+            </div>
+            
+            <div class="form-group">
+                <label for="date">Wedding Date *</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="venue">Venue/Location *</label>
+                <input type="text" id="venue" name="venue" required placeholder="City or venue name">
+            </div>
+            
+            <div class="form-group">
+                <label for="package">Interested In *</label>
+                <select id="package" name="package" required>
+                    <option value="">Select a package</option>
+                    <option value="duo">Intimate Duo</option>
+                    <option value="trio">Classic Trio</option>
+                    <option value="quartet">Quartet</option>
+                    <option value="full">Full Band (5-6 piece)</option>
+                    <option value="premium">Premium 8-Piece</option>
+                    <option value="multi">Multiple configurations</option>
+                    <option value="unsure">Not sure yet</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Tell Us About Your Wedding</label>
+                <textarea id="message" name="message" placeholder="Share your vision, special song requests, or any questions you have..."></textarea>
+            </div>
+            
+            <button type="submit">Request a Quote</button>
+        </form>
+    </section>
+    
+    <footer>
+        <p>&copy; 2026 Your Band Name | NYC Wedding Band</p>
+        <p style="margin-top: 10px; opacity: 0.8;">📧 contact@yourbandname.com | 📱 (555) 123-4567</p>
+    </footer>
+    
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your inquiry! We\'ll be in touch within 24 hours.\n\nNote: This is a demo form. Connect this to your email service or booking system.');
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
